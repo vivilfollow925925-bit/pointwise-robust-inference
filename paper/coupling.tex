@@ -1,0 +1,236 @@
+\section{Simulating a reference sample under a hard budget}\label{sec:coupling}
+
+Fix a witness $P$ to \eqref{eq:projection} at a single label and write
+\[
+ d=D_c(P,Q)\le b,\qquad
+ J=cP\wedge Q,\qquad R=Q-J .
+\]
+The masses of $J$ and $R$ are $c-d$ and $e+d$, respectively.
+For independent mixtures or a marked experiment with $b=0$ one has
+$d=0$. If $d=0$ and $e>0$, drawing an independent value from $R/e$
+at each mark gives exactly $Q^n$, since $J=cP$. With $d=e=0$ one
+has $P=Q$. In either case every honest $C$ satisfies
+$\PP_{Q^n}(\mu_P\notin C)\le\delta$.
+
+For $d>0$ a direct independent simulation may use more than
+$k=\lfloor nb\rfloor$ extra replacements. At $d=b$ this happens with
+probability tending to one half. Keeping the simulated sample only
+when the budget suffices can bias its law. We first construct an
+ideal sample with the correct \emph{conditional} law and then bound
+the probability of having to abandon it.
+
+\subsection{A conditional simulation}
+
+Split each latent observation into one of three categories,
+independently across positions.
+A marked position has probability $e$. At an unmarked position of
+value $x$, retain it with probability
+$(dJ/d(cP))(x)$, using independent auxiliary randomness.
+Call the other unmarked positions compulsory. The unconditional
+probabilities of retention and compulsory replacement are $c-d$
+and $d$. Given the full category assignment, the retained values
+are independent with common law $J/(c-d)$.
+
+Let $B$ count the marks and $T$ count the compulsory positions.
+Put
+\[
+ \mathcal E=\{T\le k\},\qquad
+ a_n=\PP(\mathcal E)=S_{n,k}(d)
+     =\PP\{\operatorname{Bin}(n,d)\le k\}.
+\]
+Write $F_0$ and $G$ for the distribution functions of
+$\operatorname{Bin}(n,e)$ and $\operatorname{Bin}(n,e+d)$,
+respectively. Define
+\begin{equation}\label{eq:count-gap}
+ \Delta_n=\sup_{j\in\mathbb Z}[F_0(j)-G(j+k)]_+ .
+\end{equation}
+
+\begin{lemma}[Conditional simulation]\label{lem:simulate}
+If $d>0$, a feasible adversary can make the conditional distribution
+of its output given $\mathcal E$ have total variation distance at
+most $\Delta_n$ from $Q^n$. Consequently every honest procedure $C$
+satisfies
+\begin{equation}\label{eq:failure}
+ \PP_{Q^n}(\mu_P\notin C)\le \delta/a_n+\Delta_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j$ in the support of $B$, conditional on $B=j$ the variable $T$ has law
+$\operatorname{Bin}(n-j,d/c)$. Hence $\PP(\mathcal E\mid B=j)$
+is nondecreasing in $j$. It has nonnegative covariance with
+$\one_{\{j>t\}}$ under the distribution of $B$, as is seen by
+taking differences at two independent copies of $B$.
+It follows that $F$, the distribution function of $B$ given
+$\mathcal E$, satisfies $F(j)\le F_0(j)$ for every $j$.
+In particular
+\[
+ G(j+k)\ge F(j)-\Delta_n .
+\]
+
+On $\mathcal E$, given $B$, draw $V$ uniformly on the interval
+$(F(B-1),F(B)]$, using a fresh independent random variable. Then $V$ is uniform given $\mathcal E$.
+With the generalized inverse of $G$, set
+\[
+ M=G^{-1}\big((V-\Delta_n)\bmod 1\big).
+\]
+The value at the null endpoint can be chosen arbitrarily. Thus $M$
+has distribution function $G$ given $\mathcal E$. If $V>\Delta_n$,
+then $V-\Delta_n\le G(B+k)$, so $M\le B+k$.
+
+\topic{Ideal output on \(\mathcal E\)}
+Let $A$ consist of the $B+T$ marked or compulsory positions.
+If $M\le\abs A$, choose a uniform $M$-element subset $L$ of $A$.
+Otherwise take $L$ to be $A$ together with a uniform choice of
+$M-\abs A$ positions outside $A$. These choices use no observed
+values beyond the category assignment. Draw fresh independent
+values from $R/(e+d)$ on $L$ and from $J/(c-d)$ on $A\setminus L$.
+At all other positions keep the retained observations.
+
+Given $B,T,M,\mathcal E$, the category assignment is exchangeable
+because the conditional draw of $M$ uses only counts. Thus $L$ is
+uniform among the $M$-element subsets. Given also the category
+assignment and $L$, all positions outside $L$ have independent law
+$J/(c-d)$, whether redrawn or retained. These values are independent
+of the new draws on $L$. This product law depends only on $L$,
+so averaging out the category assignment preserves it. Mixing a
+uniform subset of given size with the binomial size $M$ gives
+independent membership indicators of probability $e+d$. The ideal
+sample therefore has law $Q^n$ given $\mathcal E$. No disjointness
+of the supports of $J$ and $R$ is needed.
+
+\topic{Budget enforcement}
+The number of unmarked positions requested for replacement is
+\[
+ T+(M-B-T)_+=\max\{T,M-B\}.
+\]
+Use the ideal output on $\mathcal E\cap\{M\le B+k\}$ and leave the
+latent observations unchanged in all other cases. Conditional on
+$\mathcal E$ the actual and ideal outputs disagree with probability
+at most $\Delta_n$. This proves the claimed distance bound, also
+after adjoining the same independent procedure seed to both outputs.
+Unconditional honesty gives a conditional failure probability at
+most $\delta/a_n$ for the actual output. Transferring the event to
+the ideal sample gives \eqref{eq:failure}.
+\end{proof}
+
+\subsection{The boundary with positive marking probability}
+
+If $0<d<b$, then $a_n\to1$ and $\Delta_n\to0$. Indeed, split the
+integers $j$ at $ne-n(b-d)/2$. Below this point $F_0(j)$ is a lower
+tail with linear separation from the mean. Above it $1-G(j+k)$
+is an upper tail with linear separation. Both bounds tend to zero.
+
+Suppose now that $0<d=b\le e\le1/64$. Then $a_n\to1/2$. Put
+\[
+ \sigma^2=\frac{(e+d)(1-e-d)}{e(1-e)}\in[1,2],\qquad
+ K=\frac{\sqrt2-1}{\sqrt{2\pi\exp(1)}}<0.101 .
+\]
+The variance comparison uses $e+d\le2e<1/2$.
+For $x=(j-ne)/\sqrt{ne(1-e)}$, the central limit theorem yields
+\[
+ F_0(j)-G(j+k)=\Phi(x)-\Phi(x/\sigma)+o(1)
+\]
+uniformly in $j$. Here $\Phi$ and $\phi$ denote the standard normal
+distribution function and density. Uniformity follows from
+convergence of the standardized distribution functions to a
+continuous distribution function, by using a finite grid with
+arbitrarily small normal mass between successive grid points and in
+the tails. The floor in $k$ shifts the second standardized argument
+by $O(n^{-1/2})$. The normal difference is nonpositive for $x\le0$.
+Writing $x=\sigma z$ otherwise gives
+\[
+ \limsup_n\Delta_n
+ \le\sup_{z\ge0}\{\Phi(\sigma z)-\Phi(z)\}
+ \le(\sigma-1)\sup_{z\ge0}z\phi(z)\le K .
+\]
+
+Suppose $W(Q)>0$. Compactness proved in
+Proposition~\ref{prop:empirical} supplies two fixed witnesses, one
+for each endpoint of $U(Q)$. Use \eqref{eq:failure} for each witness
+with positive deficit and the exact simulation for a zero deficit.
+Both coverage statements concern the same law $Q^n$ and the same
+independent seed. A union bound gives, in the marked experiment,
+\begin{equation}\label{eq:two-witnesses}
+ \liminf_{n\to\infty}\ \inf_{C\ \mathrm{honest}}
+ \PP_{Q^n}\{\operatorname{diam} C\ge W(Q)\}
+ \ge 1-4\delta-2K .
+\end{equation}
+The finite-sample bounds used here do not depend on $C$. Thus one can
+take the infimum at each $n$ without requiring a central limit theorem
+uniform in the witnesses. When both deficits vanish, including for
+independent mixtures, the lower bound is $1-2\delta$ even at finite
+$n$. In particular the right side of \eqref{eq:two-witnesses}
+exceeds $\delta$ throughout $0<\delta\le1/8$.
+
+\subsection{The boundary without marks}
+
+In pure replacement $e=0$. The variance ratio above is undefined at
+a positive deficit. Here a joint coupling of the two witnesses gives
+a bound for a smaller range of $\delta$. Use subscripts $\ell=1,2$
+for the two witnesses and their parameters, with $c_\ell=1$.
+In each world, temporarily disregard the budget. At each compulsory
+position draw from $R_\ell/d_\ell$ and keep other positions unchanged.
+When $d_\ell=0$ there is no compulsory position and no draw.
+The resulting ideal observation has law $Q$.
+
+To couple the two worlds for a single row, draw a common ideal
+observation from $Q$. Then draw each world's latent variables from
+their regular conditional distribution given that observation,
+independently between worlds conditional on the observation.
+These distributions exist on the real and finite category spaces
+used here. Repeat the joint construction independently across rows.
+Each world has its required marginal experiment. Let $T_\ell$ be
+its compulsory count and $\mathcal E_\ell=\{T_\ell\le k_\ell\}$.
+Its actual adversary uses the ideal sample on $\mathcal E_\ell$
+and leaves the clean sample untouched otherwise. This is a strategy
+in that world alone. Sharing the ideal sample is solely a device
+for comparing the two output laws.
+
+If both witnesses have $d_\ell=b_\ell>0$, the single-row compulsory
+indicators have correlation $\rho$ satisfying
+\[
+ \rho\ge-\sqrt{\frac{b_1b_2}{(1-b_1)(1-b_2)}}\ge-1/63 ,
+\]
+since the joint probability of two compulsory indicators is
+nonnegative. The bivariate central limit theorem, with both
+standardized thresholds tending to zero, gives
+\[
+ \lim_n\PP(\mathcal E_1\cap\mathcal E_2)
+ =\frac14+\frac{\arcsin\rho}{2\pi}\ge q_0.
+\]
+Indeed one may represent the two normal coordinates by projections
+of an isotropic standard normal vector onto directions separated by
+angle $\arccos\rho$. The intersection of the two lower half-planes
+has angle $\pi-\arccos\rho$. The coordinate axes have zero limiting
+probability even in the degenerate case $\rho=1$. A witness with
+$d_\ell<b_\ell$ has success probability tending to one, and a
+witness with $d_\ell=b_\ell=0$ succeeds surely. With just one positive
+boundary deficit the joint probability thus tends to $1/2$, and
+with none it tends to one.
+
+Use the same independent procedure seed in both worlds. On
+$\mathcal E_1\cap\mathcal E_2$ the two actual samples equal the common
+ideal sample. Removing the two actual coverage failures costs at
+most $2\delta$ in unconditional probability. The common ideal sample
+has law $Q^n$, giving
+\[
+ \liminf_{n\to\infty}\ \inf_{C\ \mathrm{honest}}
+ \PP_{Q^n}\{\operatorname{diam}C\ge W(Q)\}
+ \ge q_0-2\delta .
+\]
+This argument allows dependence between the ideal sample and the
+success events. It proves the quantile lower bound when
+$\delta<q_0/3$, including $\delta\le1/16$. It leaves open the
+general pure replacement conclusion at $\delta=1/8$.
+
+\begin{proof}[Completion of Theorem~\ref{thm:general}]
+If $W(Q)=0$, the lower bound follows from nonnegativity.
+Otherwise, in the respective confidence ranges, the probability
+lower bounds just proved are strictly greater than $\delta$.
+For all sufficiently large $n$ every honest procedure therefore has
+probability strictly less than $1-\delta$ of having diameter at most
+any $w<W(Q)$. This proves $\liminf_n r_n(Q)\ge W(Q)$. Together with
+$r_n(Q)\le r_n^{\rm det}(Q)$ and Proposition~\ref{prop:empirical}
+it gives \eqref{eq:pointwise}. Only a lower bound exceeding $\delta$
+was needed for this quantile conclusion.
+\end{proof}

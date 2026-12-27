@@ -1,0 +1,42 @@
+\subsection{A strict but small price for one rule}\label{sec:universal}
+
+The two exact answers above account for a rare second constant sample. They give a sharp comparison even when the resulting difference is too small to be resolved by floating-point subtraction.
+
+\begin{theorem}[The gap between quantifiers]\label{thm:universal}
+Assume \eqref{eq:atom-size}. For $a\in\{\mathrm{det},\mathrm{rand}\}$ put
+$d_a=S^{-1}(u_a(\delta))$, $x_a^*=d_a/c$ and
+\[
+ R_{\rm det}=B-j,\qquad R_{\rm rand}=2B-j ,
+\]
+where $j(x)=S(cx)-D(x)$. For either procedure class and every $z$,
+\begin{equation}\label{eq:universal-lower}
+ \overline r_n^a \ \ge\ 2h\left(d_a+\frac{d_a^n}{n}\right)
+ \ >\ r_n^a(\delta_z).
+\end{equation}
+For fixed $p,s,\delta$ as $n\to\infty$, uniformly over admissible $c,k$,
+\begin{equation}\label{eq:gap-asympt}
+ \overline r_n^a-r_n^a(\delta_z)
+ =\frac{2h'(d_a)}{f(d_a)}R_a(x_a^*)\,(1+o(1))
+ =O_{p,s,\delta}\big(n^{1/p-1/2}\exp(-n)\big),
+\end{equation}
+where $f=-S'$ as in \eqref{eq:atom-density}.
+\end{theorem}
+\begin{proof}
+Write $\bar d=c x_{\rm det}$ or $cx_0$ according to the class. The two root equations are precisely
+\[
+ S(d_a)-S(\bar d)=R_a(\bar d/c).
+\]
+For $0\le x\le1/4$, $(cx)^n\le B(x)-j(x)\le R_a(x)\le2\exp(-n)$. The first bound follows by putting all $n$ unmarked observations at the other support point in the marked and pure replacement experiments. In the mixture case it is equality for $B-j$. The upper bound was proved in Lemma~\ref{lem:support} on the full quarter interval. Hence $\bar d>d_a$ and $n(\bar d-d_a)\ge d_a^n$, since $f$ is $n$ times a binomial point probability.
+
+On $[d_a,\bar d]$, $S$ and $1-S$ are bounded below by positive constants depending only on $\delta$ for all sufficiently large $n$. If $(\log f)'(d)\le0$, integrate the log-density bound from Lemma~\ref{lem:atom-curvature} to the right of $d$ to obtain $S(d)\le f(d)\sqrt{\pi/[2(n-1)]}$. For the opposite sign integrate to the left, with $1-S(d)$ in place of $S(d)$. Thus $f(d)\gtrsim_\delta\sqrt n$ and $\bar d-d_a=O_\delta(\exp(-n)/\sqrt n)$. Also $d_a\ge (1-u_a(\delta))/n$ by $S(d)\ge(1-d)^n$. Formula \eqref{eq:atom-h} gives $0<h'(d)\le h(d)(\alpha/d+1/(c-d))=O_{p,s,\delta}(n^{1/p})$, proving the order bound.
+
+For the equivalent, $R_a(x)$ is a sum of probabilities of categorical outcomes with positive coefficients. Each nonzero summand is a constant times $x^i(1-x)^j$, $i+j\le n$, using the events defining $B-j$ and $B$. Thus its logarithmic derivative in $d=cx$ is $O_\delta(n^2)$ on the interval, and so is the logarithmic derivative of the sum. The same bound holds for $f$ by \eqref{eq:atom-density}. For $h'$ write $W(x)=1-x+x^{1-p}(1-x)^p$. Both $W$ and
+\[
+ -W'(x)=1+(p-1)x^{-p}(1-x)^p+p x^{1-p}(1-x)^{p-1}
+\]
+are sums of positive terms with logarithmic derivatives $O_{p,\delta}(n)$, giving this bound for $h'$ as well. The interval is exponentially short. Each of the three factors can therefore be evaluated at $d_a$ with relative error $o(1)$. Applying the mean value theorem to $S$ and $h$ proves \eqref{eq:gap-asympt}.
+\end{proof}
+
+\begin{remark}[Nonconstant observations]\label{rem:universal-other}
+The exact procedures above are optimized only on constant samples. A useful modification reserves $\kappa_n=\exp(-\sqrt n)$ for nonconstant observations. Use the exact all-center rule at level $\delta-\kappa_n$ on constant inputs, and Proposition~\ref{prop:empirical} with allowance $\kappa_n$ on all others. When $\delta-\kappa_n\le0$ or the sample size condition fails at that level, return $\RR$. The two unconditional error bounds add to at most $\delta$. The change in the upper bound for width on constant inputs is smaller than every inverse power of $n$. Indeed, compare each all-center width to its pointwise value using \eqref{eq:gap-asympt}, whose order bound is uniform for levels in $[\delta/2,\delta]$. Compare the two pointwise values by the lower bound on $f$ and the upper bound on $h'$ above. For every law other than a point mass the sample is eventually nonconstant almost surely. The empirical convergence therefore persists at every law other than a point mass. At a point mass the randomized rule still has positive probability of reporting $\RR$. The width in this paper is a quantile. The corresponding expectation can be infinite.
+\end{remark}

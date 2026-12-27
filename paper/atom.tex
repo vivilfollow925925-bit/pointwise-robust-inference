@@ -1,0 +1,251 @@
+\section{Exact widths at a point mass}\label{sec:atom}
+
+A constant sample can be produced by erasing the observations that reveal a
+different mean. At a fixed constant input we can compute the largest probability
+of this event for each possible mean. Inverting these probabilities gives the
+exact optimal width, with a different inversion level for randomized procedures.
+
+From here through Section~\ref{sec:second}, take a single label with $1<p\le 2$ and
+$s>0$. Write $c=1-e$ and let $k$ denote the number of additional replacements
+allowed. In the marked experiment $k=\lfloor nb\rfloor$ with $b\le e$. In pure
+replacement use $c=1$ and the specified replacement budget $k$. In independent
+mixture contamination use $k=0$. In all cases $c\ge 63/64$ and $0\le k\le n/64$.
+We continue to assume $0<\delta\le 1/8$.
+
+For $z\in\RR$ write $z^n=(z,\ldots,z)$ and define
+\begin{equation}\label{eq:atom-width}
+ w_C(z)=\inf\{w\ge0\mid \PP_{\rm seed}(\operatorname{diam} C(z^n)\le w)\ge1-\delta\}.
+\end{equation}
+The infimum is $+\infty$ if the set is empty. Every finite value is attained by
+right continuity. Let $\mathcal H_n^{\rm det}$ and $\mathcal H_n^{\rm rand}$ be
+the classes of honest procedures without and with access to an independent random
+seed. For $a\in\{\mathrm{det},\mathrm{rand}\}$ put
+\[
+ r_n^a(\delta_z)=\inf_{C\in\mathcal H_n^a}w_C(z).
+\]
+Thus $r_n^{\rm rand}(\delta_z)=r_n(\delta_z)$. We prove lower bounds for
+arbitrary confidence sets and attain the bounds by closed intervals, allowing
+$\RR$.
+
+Let $\alpha=1-1/p$ and define $h(0)=0$. For $0<d<c$ put
+\begin{equation}\label{eq:atom-h}
+ h(d)=s\left[(1-x)+x^{1-p}(1-x)^p\right]^{-1/p}
+     =\frac{s x^\alpha}{1-x}
+       \left[1+\left(\frac{x}{1-x}\right)^{p-1}\right]^{-1/p},
+ \qquad x=d/c .
+\end{equation}
+Both summands in the first bracket have strictly negative derivatives. Thus $h$
+has positive derivative on $(0,c)$ and increases to infinity as $d\uparrow c$.
+Write
+\[
+ S(d)=S_{n,k}(d)=\PP\{\operatorname{Bin}(n,d)\le k\},\qquad 0\le d\le1 .
+\]
+This function decreases strictly from 1 to 0. The width quantile will always have
+level $1-\delta$. To allow a separate coverage error budget $\gamma$ for one
+input, define
+\begin{equation}\label{eq:atom-levels}
+ u_{\rm det}(\gamma)=\gamma,\qquad
+ u_{\rm rand}(\gamma)=\frac{2\gamma}{1-\delta},\qquad
+ B_a(\gamma)=2h\big(S^{-1}(u_a(\gamma))\big)
+\end{equation}
+whenever $0<\gamma\le\delta$ and $S(c/4)<\gamma$.
+
+\begin{theorem}[Pointwise width at a constant sample]\label{thm:atom}
+Suppose
+\begin{equation}\label{eq:atom-size}
+ n\ge\max\{100,10\log(1/\delta)\}.
+\end{equation}
+For every $z\in\RR$,
+\[
+ r_n^{\rm det}(\delta_z)=2h\big(S^{-1}(\delta)\big),\qquad
+ r_n^{\rm rand}(\delta_z)=2h\big(S^{-1}(2\delta/(1-\delta))\big).
+\]
+Each equality concerns an infimum evaluated at a fixed reference law.
+\end{theorem}
+
+\subsection{The probability of a constant sample}
+
+\begin{lemma}\label{lem:atom-event}
+Among all admissible clean laws with mean $z+t$ and all admissible
+contaminations, the largest probability of observing $z^n$ is
+\[
+ A(t)=S\big(h^{-1}(t)\big),\qquad t\ge0.
+\]
+The same formula holds for mean $z-t$.
+\end{lemma}
+
+\begin{proof}
+Let $x=1-P\{z\}$ and $d=cx$. When $0<x<1$, the mean conditional on $X\ne z$ is
+$z\pm t/x$. Jensen's inequality gives
+\[
+ s^p\ge\EE_P\abs{X-\mu_P}^p
+ \ge t^p\big[(1-x)+x^{1-p}(1-x)^p\big].
+\]
+Thus $d\ge h^{-1}(t)$, which also holds when $x=0$ or $x=1$. The number of
+unmarked observations different from $z$ has distribution
+$\operatorname{Bin}(n,d)$. If the final sample equals $z^n$, this count cannot
+exceed $k$. This proves the upper bound, using latent independent marks for the
+mixture experiment.
+
+For $t>0$, take $x=h^{-1}(t)/c$ and the clean law
+\begin{equation}\label{eq:atom-pair}
+ P_\pm=(1-x)\delta_z+x\delta_{y_\pm},\qquad y_\pm=z\pm t/x .
+\end{equation}
+The moment bound holds with equality. Whenever feasible the adversary fills every
+coordinate with $z$, and otherwise leaves the sample unchanged. In the
+independent mixture experiment use contaminating law $\delta_z$. Both choices
+achieve $A(t)$. For $t=0$ use the clean point mass at $z$.
+\end{proof}
+
+For any honest procedure, independence of its seed and the constructions in
+Lemma~\ref{lem:atom-event} imply
+\begin{equation}\label{eq:atom-necessary}
+ A(t)\,\PP_{\rm seed}\{z\pm t\notin C(z^n)\}\le\delta
+\end{equation}
+for each sign. A deterministic procedure must include both points whenever
+$A(t)>\delta$. With randomization, their simultaneous inclusion has probability
+at least $1-2\delta/A(t)$. If $A(t)>2\delta/(1-\delta)$, this probability
+strictly exceeds $\delta$, so no width less than $2t$ has probability at least
+$1-\delta$. Under \eqref{eq:atom-size}, Hoeffding's inequality gives
+\begin{equation}\label{eq:atom-tail}
+ S(c/4)\le \exp\big(-2n(59/256)^2\big)<\delta ,
+\end{equation}
+since $c/4-k/n\ge59/256$ and $20(59/256)^2>1$. We can therefore increase $t$ up
+to the appropriate root from below. This proves both lower bounds in
+Theorem~\ref{thm:atom}.
+
+\subsection{A curvature bound for the inversion}
+
+The randomized construction must cover possible means on the two sides of $z$
+with a single short interval. The next lemma ensures that a symmetric pair
+imposes the largest width requirement.
+
+\begin{lemma}\label{lem:atom-curvature}
+For $n\ge100$, the function $t\mapsto 1/A(t)$ is convex on $[0,h(c/4)]$. Also,
+$S$ is log-concave on $[0,1)$.
+\end{lemma}
+
+\begin{proof}
+On $0<d<1$ write
+\begin{equation}\label{eq:atom-density}
+ f(d)=-S'(d)=n\binom{n-1}{k}d^k(1-d)^{n-1-k},\qquad
+ L=(\log f)',\qquad R=f/S,\qquad H=1/S .
+\end{equation}
+The derivative follows by telescoping the binomial sum. Since
+$L'(d)=-k/d^2-(n-1-k)/(1-d)^2\le-(n-1)$, integrating the quadratic upper bound
+for $\log f$ gives
+\[
+ \frac1{R(d)}=\int_0^{1-d}\frac{f(d+v)}{f(d)}\,dv
+ \le\int_0^\infty \exp\big(L(d)v-(n-1)v^2/2\big)\,dv.
+\]
+When $L<0$, dropping the quadratic term gives $R\ge-L$. Hence $R\ge\max(0,-L)$,
+so $R'=R(L+R)\ge0$ and $(\log S)'=-R$ is nonincreasing. Moreover
+$H''/H'=L+2R\ge\abs L$. For $\abs L<4$, completing the square and integrating
+over the whole line gives
+\[
+ \frac1R\le\sqrt{\frac{2\pi}{n-1}}\exp\big(8/(n-1)\big)<0.274.
+\]
+In this case $H''/H'>-4+2/0.274>8/(3c)$. When $\abs L\ge4$, the bound
+$H''/H'\ge\abs L$ is already sufficient. Thus
+\[
+ \frac{H''(d)}{H'(d)}>\frac{2}{c-d}\qquad(0<d\le c/4).
+\]
+
+Use the coordinate $y=d/(c-d)$ and write $d(y)=cy/(1+y)$. Since
+$-d''(y)/d'(y)^2=2/(c-d(y))$, the map $y\mapsto H(d(y))$ is convex and increasing
+on $[0,1/3]$. We next check concavity of $y\mapsto h(d(y))$ on the same interval.
+With $v=p-1\in(0,1]$ and $g(y)=y^v/(1+y^v)$, we have
+\[
+ h(d(y))^p/s^p=(1+y)g(y),\qquad
+ \frac{g''(y)}{g'(y)}
+ =\frac{v(1-y^v)/(1+y^v)-1}{y}.
+\]
+For $0<y\le1/3$ we have $y^v\ge y$ and $v(1-y^v)/(1+y^v)\le(1-y)/(1+y)$. Hence
+$(1+y)g''+2g'\le0$. Taking the increasing concave power $1/p$ preserves
+concavity. The strictly increasing map $y\mapsto h(d(y))$ therefore has a convex
+inverse. Composing $y\mapsto H(d(y))$ with this inverse proves convexity of $1/A$
+on the stated interval. The endpoints follow by continuity.
+\end{proof}
+
+\subsection{Placing the interval}
+
+\begin{lemma}[A rule for a constant input]\label{lem:atom-rule}
+Assume $n\ge100$ and $S(c/4)<\gamma\le\delta$. For either class $a$, there is an
+interval rule $I_{a,\gamma}(z)$ of width at most $B_a(\gamma)$ with probability
+at least $1-\delta$. For every $z$ and $t\ge0$ it satisfies
+\begin{equation}\label{eq:atom-local}
+ A(t)\,\PP_{\rm seed}\{z\pm t\notin I_{a,\gamma}(z)\}\le\gamma
+\end{equation}
+for both signs. The rule depends on $z$ only through translation of the interval.
+\end{lemma}
+
+\begin{proof}
+For the deterministic rule choose the interval centered at $z$ of radius $B_{\rm
+det}(\gamma)/2$. Outside that interval $A(t)<\gamma$.
+
+For the randomized rule write
+\[
+ \beta=\frac{\gamma}{1-\delta},\qquad
+ d_T=S^{-1}(\beta),\qquad d_0=S^{-1}(2\beta),\qquad
+ T=h(d_T),\qquad t_0=h(d_0).
+\]
+We have $0<d_0<d_T<c/4$. With probability $\delta$ report $\RR$. In the remaining
+branch we seek coverage at distance $t$ of at least
+\[
+ q(t)=\max\{0,1-\beta/A(t)\}.
+\]
+This is continuous and nonincreasing, equals $1/2$ at $t_0$, and vanishes for
+$t\ge T$. On $[0,T]$ it is concave by Lemma~\ref{lem:atom-curvature}.
+
+We first verify $T<2t_0$. Log-concavity and $S(0)=1$ imply
+\[
+ S(2d_0)\le S(d_0)^2=4\beta^2\le\beta
+\]
+because $\beta\le1/7$. Thus $d_T\le2d_0$. The last factor in \eqref{eq:atom-h} is
+nonincreasing in $x$, giving
+\[
+ \frac{T}{t_0}\le
+ \left(\frac{d_T}{d_0}\right)^\alpha
+ \frac{1-d_0/c}{1-d_T/c}\le\frac{4\sqrt2}{3}<2.
+\]
+Set $w=2t_0=B_{\rm rand}(\gamma)$. For $0\le t\le w$,
+\begin{equation}\label{eq:atom-midpoint}
+ q(t)+q(w-t)\le1.
+\end{equation}
+Indeed, if both arguments lie in $[0,T]$, concavity bounds the sum by
+$2q(t_0)=1$. Otherwise one term vanishes.
+
+In the branch of probability $1-\delta$, draw $Y\in[0,T]$ with $\PP(Y\ge t)=q(t)$
+for $t>0$ and mass $1-q(0)$ at zero. Such a variable is obtained by inverse
+sampling from the distribution function $1-q(t)$ on $t\ge0$, extended by zero on
+$t<0$. Report
+\[
+ [z+Y-w,\ z+Y].
+\]
+This interval contains $z$. For $0<t\le w$ it covers $z+t$ with probability
+$q(t)$ and $z-t$ with probability
+\[
+ \PP(Y\le w-t)=1-q(w-t)\ge q(t)
+\]
+by \eqref{eq:atom-midpoint}, including $t=w$ by the specified mass at zero. For
+$t>w$ the required coverage in this branch is zero. The full rule satisfies
+\eqref{eq:atom-local} since $A(t)(1-\delta)(1-q(t))\le\gamma$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:atom}]
+Fix a number $z_*$ before observing the sample. On input $z_*^n$ use
+$I_{a,\delta}(z_*)$ from Lemma~\ref{lem:atom-rule}, and on every other input
+report $\RR$. The distinguished input is a Borel singleton. The rule is
+measurable and honest for every law and attack by Lemma~\ref{lem:atom-event},
+seed independence and \eqref{eq:atom-local} with $t=\abs{\mu_P-z_*}$. The class
+of honest procedures contains one such rule for each preassigned $z_*$. When the
+infimum is evaluated at $\delta_z$, the member with $z_*=z$ gives the required
+upper bound.
+\end{proof}
+
+\begin{remark}
+If $s=0$, the clean distribution is a point mass. At the preassigned input one
+may report $\{z_*\}$, since a different clean point can produce this input with
+probability at most $S(c)<\delta$ by \eqref{eq:atom-tail}. Both pointwise widths
+are then zero.
+\end{remark}

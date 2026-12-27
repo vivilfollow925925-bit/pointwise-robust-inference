@@ -1,0 +1,23 @@
+\section{Reproducible examples}\label{sec:checks}
+The examples in the introduction use the marked model with $p=2$, $s=1$, $e=1/64$ and $\delta=1/20$. In this case $h(cx)=\sqrt{x/(1-x)}$. The following pointwise widths are rounded to eight decimal places.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $k$ & Deterministic & Randomized\\
+\midrule
+1024 & 0 & 0.10911364 & 0.09457187\\
+1024 & 3 & 0.17588214 & 0.16220232\\
+1024 & 16 & 0.31369538 & 0.30038821\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $k=0$ and $k=16$ rows have very different limiting behavior if we keep $k=0$ in the first case and keep $b=1/64$ in the second case. The first width tends to zero. The second tends to $2/\sqrt{62}$ for both procedure classes.
+\topic{Resolving the difference}
+The script \texttt{centers.py} first proposes root brackets using decimal arithmetic. It then verifies both signs of each bracket by integer multinomial sums, independently of the precision of the proposal. At $n=100$ with the same parameters and $k=1$, the all-center width exceeds the pointwise answer by about $4.109\times10^{-118}$ for deterministic procedures and $1.149\times10^{-124}$ for randomized ones. The strict difference is a statement about the criterion. It would be immaterial numerically in these examples.
+
+\topic{Further checks}
+The script \texttt{verify.py} checks finite projections, count couplings, pointwise widths and a conservative construction that reserves error probability for other inputs. Its padded widths are upper bounds for that construction. The exact all-center comparison is in \texttt{centers.py}. The script \texttt{shift.py} tests the uniform shift and two asymptotic expansions on finite grids. It uses floating-point calculations.
+
+The Lean module checks 21 declarations. They cover parts of the all-center argument, including two one-sided miss probabilities for a uniform shift, transfer of a supporting line to the distance variable, probability budget calculations and the two-sign lower bound. In particular, the lower-bound argument takes the weighted coverage constraints and the probability of a short output at each center as hypotheses. It derives the supremum comparison for arbitrary seed spaces without assuming the supremum is attained. The projection and coupling results, the derivation of the input probabilities, the curvature and root analysis, and the asymptotics are mathematical proofs in the text.
+
+\draftnote

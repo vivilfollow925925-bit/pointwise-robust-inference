@@ -1,0 +1,289 @@
+\section{The limiting width at a fixed observation law}\label{sec:general}
+
+Fix the label family throughout the limit in this section. At a given label
+we suppress the index in $(p,s,e,b)$ and put $c=1-e$. For a candidate
+clean law $P$ and an observation law $Q$, define
+\begin{equation}\label{eq:deficit}
+ D_c(P,Q)=\sup_{A\ \mathrm{Borel}}\{cP(A)-Q(A)\}
+         =(cP-Q)_+(\RR).
+\end{equation}
+This is the mass of the positive part of a signed measure. At $c=1$ it
+equals the total variation distance between probabilities. If $b=0$, the
+constraint $D_c(P,Q)\le b$ says exactly that $Q$ dominates $cP$.
+
+For $0\le b'<c$ let
+\begin{equation}\label{eq:projection}
+ \begin{aligned}
+ U_i(Q,b')&=\{\mu_P\mid \EE_P\abs{X-\mu_P}^{p_i}\le s_i^{p_i},
+                          \ D_{c_i}(P,Q)\le b'\},\\
+ U(Q)&=\bigcup_{i\in\mathcal I}U_i(Q,b_i),\qquad
+ W(Q)=\operatorname{diam} U(Q).
+ \end{aligned}
+\end{equation}
+The first line ranges over probability laws on $\RR$ with finite first
+moment. There is no moment assumption on $Q$. The constraint in
+\eqref{eq:deficit} describes the probability mass that cannot be
+retained after the independent marks. The integer budget makes its use
+in a lower bound delicate at equality.
+
+\begin{theorem}[Pointwise width]\label{thm:general}
+For every fixed Borel probability $Q$ on $\RR$,
+\begin{equation}\label{eq:pointwise}
+ \lim_{n\to\infty} r_n(Q)
+ =\lim_{n\to\infty} r_n^{\rm det}(Q)=W(Q)
+\end{equation}
+in the marked experiment with $0\le b_i\le e_i\le1/64$ and
+$0<\delta\le1/8$. The conclusion also holds for independent mixtures
+in this confidence range. For pure replacement, with $e_i=0$ and
+$0\le b_i\le1/64$, it holds for
+\[
+ 0<\delta<q_0/3,\qquad q_0=\frac14-\frac{\arcsin(1/63)}{2\pi}.
+\]
+In each case one deterministic sequence of intervals, independent
+of $Q$, is honest at every sample size and has diameter converging
+almost surely to $W(Q)$ under $Q^\infty$.
+\end{theorem}
+
+We prove the upper bound here and the lower bound in
+Section~\ref{sec:coupling}. The confidence guarantee applies to
+the edited sample. The almost sure statement uses prefixes of an
+independent sequence with common law $Q$. In particular, the result
+also evaluates the procedure at laws outside the model.
+
+\subsection{Projecting onto the mean}
+
+For a finite nonnegative measure $H$ write $\abs H=H(\RR)$.
+The common part $J=cP\wedge Q$ is obtained by taking the smaller
+of the two densities relative to $cP+Q$. Its mass is $c-D_c(P,Q)$.
+Set
+\[
+ r=b'/c,\qquad \tau=1-r,\qquad
+ \mathcal H(Q)=\{H\mid 0\le H\le Q/c,\ \abs H=\tau\}.
+\]
+Then $D_c(P,Q)\le b'$ if and only if $H\le P$ for some
+$H\in\mathcal H(Q)$. Indeed, reduce $J$ proportionally to mass
+$c-b'$ and divide by $c$. Conversely $cH$ is a common submeasure of
+mass $c-b'$.
+
+Fix a proposed mean $\mu$ and put $a(H)=\int(x-\mu)\,dH(x)$.
+For $r>0$ define
+\begin{equation}\label{eq:retained}
+ F_\mu(H)=\int\abs{x-\mu}^p\,dH(x)+r^{1-p}\abs{a(H)}^p.
+\end{equation}
+We assign value $+\infty$ when the first integral is infinite.
+If $r=0$, omit the second term and require $a(H)=0$, assigning value
+$+\infty$ otherwise. In both cases
+\[
+ \mu\in U_i(Q,b')\quad\Longleftrightarrow\quad
+ F_\mu(H)\le s^p\ \text{for some }H\in\mathcal H(Q).
+\]
+For $r>0$ the remaining mass $r$ must have conditional mean
+$\mu-a(H)/r$. Jensen's inequality gives the second term in
+\eqref{eq:retained}, attained by putting all this mass at that point.
+For $r=0$ the entire law is $H$.
+
+\begin{lemma}[Interval tests suffice for the mean]\label{lem:interval}
+Suppose $Q'$ has finite support, $0<b'<c$, and $P$ has mean $\mu$
+and centered $p$-moment at most $s^p$. If
+\begin{equation}\label{eq:interval-test}
+ cP(I)\le Q'(I)+b'\qquad\text{for every bounded closed interval }I,
+\end{equation}
+then $\mu\in U_i(Q',b')$.
+\end{lemma}
+\begin{proof}
+Minimize $F_\mu$ over the compact polytope $\mathcal H(Q')$ and
+write $H_*$ for a minimizer. Set $a=a(H_*)$ and
+\[
+ \lambda=p\,\operatorname{sgn}(a)\abs{a/r}^{p-1},\qquad
+ \ell(x)=\abs{x-\mu}^p+\lambda(x-\mu),\qquad m=\min_x\ell(x).
+\]
+The derivative at zero along $(1-t)H_*+tH$ is
+$\int\ell\,d(H-H_*)\ge0$ for every feasible $H$. Thus $H_*$
+minimizes the linear functional $\int\ell\,dH$. It fills the
+capacities $Q'/c$ in increasing order of $\ell$ up to mass $\tau$.
+Otherwise moving mass from a higher occupied level to a lower
+unfilled one would reduce the functional. In particular,
+\[
+ H_*(\ell>z)=[\tau-Q'(\ell\le z)/c]_+.
+\]
+The minimum of $\ell$ occurs at $\mu-a/r$. The linear term integrates
+to zero after the remaining mass is added there. Consequently
+\begin{align*}
+ F_\mu(H_*)&=\int\ell\,dH_*+rm\\
+ &=m+\int_m^\infty [\tau-Q'(\ell\le z)/c]_+\,dz .
+\end{align*}
+For $z\ge m$, the set $I=\{\ell\le z\}$ is a bounded closed
+interval, possibly a singleton. By \eqref{eq:interval-test},
+\[
+ P(\ell>z)=1-P(I)\ge [1-b'/c-Q'(I)/c]_+.
+\]
+Integration gives $F_\mu(H_*)\le\EE_P\ell(X)=\EE_P\abs{X-\mu}^p$.
+The law realizing this minimum may differ from $P$.
+\end{proof}
+
+\subsection{An honest interval at every sample size}
+
+Let $\widehat Q_n$ be the empirical law of the observations received
+by the procedure. Given an error allowance $\kappa\in(0,1)$, take
+\begin{equation}\label{eq:inflation}
+ \epsilon_n=\sqrt{\frac{\log(4(n+1)^2/\kappa)}{2n}},\qquad
+ \gamma_n=2\epsilon_n,\qquad b'_{i,n}=b_i+\gamma_n .
+\end{equation}
+If any $b'_{i,n}\ge c_i$, return $\RR$. Otherwise use
+\begin{equation}\label{eq:empirical}
+ V_n=\bigcup_{i\in\mathcal I}U_i(\widehat Q_n,b'_{i,n}),\qquad
+ C_n(\kappa)=
+ \begin{cases}
+ [\inf V_n,\sup V_n] & V_n\ne\varnothing,\\
+ \{0\} & V_n=\varnothing .
+ \end{cases}
+\end{equation}
+
+\begin{prop}[Coverage and convergence]\label{prop:empirical}
+For every $n$ and $\kappa$, the interval $C_n(\kappa)$ is measurable
+and covers the clean mean with probability at least $1-\kappa$,
+uniformly in the label, clean law and adversary. If
+$\log(1/\kappa_n)=o(n)$, then for every fixed $Q$, almost surely under
+$Q^\infty$ the following hold. When $U(Q)$ is nonempty the endpoints
+of $C_n(\kappa_n)$ converge to $\min U(Q)$ and $\max U(Q)$.
+When $U(Q)$ is empty, $V_n$ is eventually empty.
+\end{prop}
+\begin{proof}
+For fixed $n$ in the finite construction, represent $H$ by weights
+$0\le w_j\le1/(nc_i)$ on the observed values $x_j$, with
+$\sum_jw_j=\tau$. This also represents all feasible measures when
+observations coincide. The constraints in \eqref{eq:retained} are
+closed in the observations, label, weights and mean, since $r$ is
+bounded away from zero. Every feasible mean satisfies
+\[
+ \abs{\mu}\le\max_j\abs{x_j}+s_i/\tau^{1/p_i}.
+\]
+Here $\tau$ is bounded away from zero by compactness of the label
+family at this $n$. Hence the witnesses to feasibility lie in a
+common compact set locally in the observations. Projection preserves
+closedness of the feasible graph and of the events that some feasible
+mean is at least, or at most, a given threshold. This proves
+measurability and attainment for nonempty $V_n$.
+
+\topic{Coverage}
+At the true label, replace each marked latent observation temporarily
+by $+\infty$ and leave every unmarked latent observation unchanged.
+This auxiliary sample is independent and identically distributed.
+A bounded strictly increasing transformation can be used to treat the
+infinite value. The two-sided Dvoretzky--Kiefer--Wolfowitz inequality
+with Massart's constant~\cite{massart} bounds the probability of
+a uniform empirical distribution function error above $\epsilon_n$
+by
+\[
+ 2\exp(-2n\epsilon_n^2)=\frac{\kappa}{2(n+1)^2}.
+\]
+On the complementary event, every bounded interval $I=[u,v]$
+contains a fraction at least $cP(I)-2\epsilon_n$ of the auxiliary
+sample, by differencing the distribution function at $v$ and $u^-$.
+Refilling marked positions can only increase this count. Further
+edits decrease the fraction by at most $k/n\le b$, irrespective of
+how they are selected. Thus \eqref{eq:interval-test} holds for the
+true label with $Q'=\widehat Q_n$ and $b'=b+\gamma_n$.
+Lemma~\ref{lem:interval} proves coverage. The argument includes pure
+replacement by omitting marks. Independent mixtures can be generated
+with independent marks and independent replacements at those marks.
+
+\topic{Inner inclusion}
+On a sample from $Q^\infty$, the same distribution function bound
+applied directly to the observations has summable failure
+probabilities for $\kappa=\kappa_n$. Almost surely, eventually
+\[
+ Q(I)\le\widehat Q_n(I)+\gamma_n
+ \quad\text{for all bounded closed intervals }I .
+\]
+Also $\gamma_n\to0$. Every witness to $U(Q)$ then satisfies
+\eqref{eq:interval-test} with its enlarged allowance, simultaneously
+over all labels. Hence $U(Q)\subseteq V_n$ eventually.
+
+\topic{Outer inclusion in the limit}
+Work on a path where also $\widehat Q_n$ converges weakly to $Q$.
+Along any subsequence with $\mu_n\in V_n$, choose corresponding labels
+$i_n$ and laws $P_n$. Pass to a subsequence on which the labels converge
+to $i\in\mathcal I$. Tightness gives a bounded interval $J$ with
+$\widehat Q_n(J^c)<1/4$ for all sufficiently large $n$. The
+\emph{full} measure constraint defining $V_n$ gives
+\[
+ P_n(J^c)\le
+ \frac{\widehat Q_n(J^c)+b_{i_n}+\gamma_n}{c_{i_n}}<\frac12.
+\]
+Thus the centered moment bounds keep $\mu_n$ bounded. Indeed the
+distance from $\mu_n$ to $J$ is at most $2^{1/p_{i_n}}s_{i_n}$.
+Since $p_*=\min_i p_i>1$ and $\sup_i s_i<\infty$, the absolute
+$p_*$-moments are uniformly bounded. Pass to a further weakly
+convergent subsequence $P_n\Rightarrow P$. Uniform integrability
+gives $\mu_n\to\mu_P$. Applying weak lower semicontinuity to
+the nonnegative continuous function $(x,u,p)\mapsto\abs{x-u}^p$
+under the joint laws of $(X_n,\mu_n,p_{i_n})$, $X_n\sim P_n$,
+preserves the centered moment bound in the limit.
+
+For finite Borel measures on the line, regularity gives
+\[
+ D_c(P,Q)=\sup_{f\in C_b(\RR),\ 0\le f\le1}
+              \left(c\int f\,dP-\int f\,dQ\right).
+\]
+Indeed an indicator of a Borel set can be approximated in $L^1(cP+Q)$
+by such continuous functions. This formula gives joint lower
+semicontinuity under weak convergence and convergence of $c$.
+Thus $D_{c_i}(P,Q)\le b_i$ and the limiting mean is in $U(Q)$.
+
+The same argument with $Q$ fixed and no enlargement shows that
+$U(Q)$ is compact. If it is empty, an infinite subsequence of
+nonempty $V_n$ would contradict the outer limit argument. Otherwise
+apply that argument to each endpoint and use the inner inclusion.
+\end{proof}
+
+Taking $\kappa_n=\delta$ proves the almost sure diameter assertion
+in Theorem~\ref{thm:general}. In particular for each $\eta>0$ the
+probability under $Q^n$ of a diameter at most $W(Q)+\eta$ tends to
+one, giving the required quantile upper bound.
+
+\subsection{Computing the projection on a finite support}
+
+Sort the atoms of $Q'$ and represent each by a cell in $[0,1]$ whose
+length is its probability. Slide a window of length $c-b'$ across
+these cells. Assign each atom mass equal to the length of its overlap
+with the window divided by $c$. This gives a member $H$ of
+$\mathcal H(Q')$.
+
+For $r>0$, every feasible mean has a witness of this form. Indeed,
+minimize \eqref{eq:retained} at that mean. The linearized loss in
+Lemma~\ref{lem:interval} is strictly convex. The chosen atoms therefore
+form a consecutive block. All atoms strictly inside the cutoff
+interval are filled, with arbitrary partial masses at its two
+endpoints consistent with the total. These are precisely the
+allocations represented by a window at that cutoff. For $b'=0$
+one can take positive allowances decreasing to zero at the same
+mean. The corresponding windows have a convergent subsequence, and
+$\abs{a(H)}\le s r^{1-1/p}\to0$ along it. The limiting window
+satisfies the required mean and moment constraints. Conversely every
+window passing the moment and mean tests gives a feasible mean.
+
+For $p=2$, write $z=\int x\,dH/\tau$ and $v=\int x^2\,dH/\tau$.
+Completing the square in \eqref{eq:retained} gives the interval
+\begin{equation}\label{eq:window}
+ \left[z-\sqrt{r g},\ z+\sqrt{r g}\right],
+ \qquad g=s^2/\tau-v+z^2,
+\end{equation}
+provided $g\ge0$. When $r=0$ the interval is the singleton $z$
+subject to the same feasibility condition.
+
+For $N$ sorted atoms, either end of the window meets a cell boundary
+only $O(N)$ times in total. The next boundary and the two moments can
+be updated in constant time per change using the two endpoint
+indices. Between changes $z$ and $v$ are affine in the window offset.
+If $z$ is constant, either the block does not move or both boundary
+values agree, so $v$ is constant as well. Otherwise
+$g=(z-m)^2+D$ for constants $m,D$ on that segment. Check the segment
+endpoints, the zeros of $g$ and any interior stationary points of the
+two endpoints in \eqref{eq:window}. At a stationary point with $g>0$
+one has $(z-m)^2=-D/(1-r)$ by differentiation. This gives a constant
+number of candidates per segment, including the cases $r=0$ or $D=0$.
+The two extreme feasible means therefore take $O(N)$ arithmetic
+operations and square roots per label after sorting. This complexity
+statement concerns finite label lists with $p_i=2$ in a real
+arithmetic model.

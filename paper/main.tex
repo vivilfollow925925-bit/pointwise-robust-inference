@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\input{../eureka.tex}
+\newcommand{\shorttitle}{Pointwise width of honest confidence sets}
+\newcommand{\seriesname}{Robust inference}
+\hypersetup{pdftitle={How short can an honest confidence set be at a given observation law?}}
+\begin{document}
+\paperheading{ROBUST INFERENCE}{How short can an honest confidence set\\be at a given observation law?}
+\begin{summary}
+We study confidence sets for a real mean under moment constraints when independent hidden marks and a fixed number of targeted replacements can occur together. Coverage is uniform over clean laws and contaminations. We evaluate a quantile of the diameter at each fixed observation law. Its exact large-sample limit is the diameter of a projected set of compatible means. One deterministic procedure is honest at every sample size and has this limit almost surely at every fixed law. For a variance bound the empirical endpoints take linear time per label after sorting. At a point mass we derive exact finite-sample widths for deterministic and randomized procedures, both for a preassigned center and for one rule required to work equally well at all centers. The latter constraint has a strictly positive, exponentially small cost. The proof handles the literal replacement budget by a coupling of counts and constructs an optimal randomized interval by a uniform shift.
+\end{summary}
+
+\section{When all observations agree}
+
+Suppose all 1,024 observations equal zero. The clean variance is at most one. Every datum is independently marked with probability $1/64$, and an adversary who sees the clean sample can replace all marked values. How short could a 95\% confidence interval be on this particular input while preserving 95\% coverage under every admissible law and attack?
+
+A deterministic interval can have length about $0.10911$. A randomized one can have length at most $0.09458$ with probability at least 95\%. If the adversary can target 16 additional values, these figures rise to about $0.31370$ and $0.30039$. The improvement from randomization is specific to a quantile criterion. Our attaining rules may report the entire line on some outcomes. Their expected diameter can be infinite.
+
+There are two different ways to ask this question. We can optimize the rule for the single input consisting entirely of zeros. Or we can require one rule to achieve a bound for every possible constant input. The answers round to the same numbers here, but we will separate them exactly. For nonconstant observations we study the broader question of width at a prescribed distribution, allowing the clean distribution and the corruption mechanism to be unknown.
+
+\subsection{Experiment and quantifiers}\label{sec:model}
+The statistician knows a nonempty compact set $\mathcal I$ of possible labels $i=(p_i,s_i,e_i,b_i)$. Within one experiment a label is fixed and unknown. In the \emph{marked experiment} the ranges are
+\[
+ 1<p_i\le2,\quad 0\le s_i<\infty,\quad 0\le b_i\le e_i\le 1/64.
+\]
+Suppress the index at the true label. The latent observations $X_1,\ldots,X_n$ are independent with common Borel law $P$ on $\RR$, mean $\mu_P$, and $\EE_P\abs{X-\mu_P}^p\le s^p$. Each index receives a mark independently with probability $e$, independently of the latent sample. After seeing the entire sample and all marks, a possibly randomized adversary can replace the values at any marked indices and at most $k=\lfloor nb\rfloor$ unmarked indices by arbitrary real numbers. This constraint holds on each realization. The statistician sees just the resulting ordered sample. Write $c=1-e$, $\alpha=1-1/p$.
+
+We also treat two variants. Under \emph{independent mixtures}, $b=0$ and observations are independent with law $cP+eG$ for any probability law $G$. This is a special case of marks alone, where the adversary could coordinate the changes. Under \emph{pure replacement}, $e=0$ and we allow $0\le b\le1/64$ with no marks. The adversary may target $k$ positions after seeing all values.
+
+Fix $0<\delta\le1/8$. A procedure $C$ may use a private seed independent of the latent sample, marks and attack. An attack cannot depend on that seed. We require measurability of each fixed-point membership event and of the diameter. We allow the whole real line and take the empty set to have diameter zero. A procedure is \emph{honest} when
+\[
+ \PP\{\mu_P\in C\}\ge1-\delta
+\]
+under every label, clean law and admissible contamination in the specified experiment. Write $\mathcal H_n^a$ for these classes with $a=\mathrm{det}$ for deterministic procedures and $a=\mathrm{rand}$ for procedures allowed private randomness.
+
+Fix a Borel law $Q$ on $\RR$ and evaluate
+\begin{equation}\label{eq:criterion}
+ r_n^a(Q)=\inf_{C\in\mathcal H_n^a}
+    \inf\{w\ge0\mid \PP_{Q^n}(\operatorname{diam} C\le w)\ge1-\delta\},
+ \qquad r_n(Q)=r_n^{\rm rand}(Q).
+\end{equation}
+Probabilities include any seed. An empty infimum is infinite. In \eqref{eq:criterion} the input has law $Q^n$ only for measuring width. Coverage is still required under the full experiment. The law $Q$ need not arise under any admissible contamination. A narrow interval there may reflect detection of model mismatch.
+
+Procedures take observations as input. The infimum is evaluated separately at each $Q$, so it can select different procedures with different preassigned constants. Section~\ref{sec:allcenters} studies the price of reversing this order for point masses. For later use write
+$S_{n,k}(d)=\PP\{\operatorname{Bin}(n,d)\le k\}$.
+
+\input{background}
+\input{general}
+\input{coupling}
+\input{counter}
+\input{atom}
+\input{allcenters}
+\input{both}
+\input{universal}
+\input{second}
+\input{checks}
+\input{references}
+\end{document}

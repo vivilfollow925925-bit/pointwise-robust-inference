@@ -1,0 +1,118 @@
+{
+  "version": "Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)",
+  "mathlib": "20c73142afa995ac9c8fb80a9bb585a55ca38308",
+  "result": "PASS. 1 modules, 21 distinct declarations audited.",
+  "files": [
+    {
+      "file": "lean/Pointwise.lean",
+      "sha256": "4e7f2ae9dcf21c52e340e9acc9ef36682c49220f58d7ad85d234e3260764142e",
+      "axiom_reports": {
+        "Pointwise.clip_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.clip_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.clip_at_center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.shift_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.interval_geometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.right_miss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.left_miss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.near_union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.near_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.far_union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.far_miss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.support_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.miss_distance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.short_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.pow_difference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.mixture_endpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.full_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.centers_far": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.two_signs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.sup_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Pointwise.all_centers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}

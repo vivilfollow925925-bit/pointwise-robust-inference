@@ -1,0 +1,112 @@
+\subsection{The exact randomized width}\label{sec:both}
+
+Set $\beta=\delta/(1-\delta)$ and retain $B,D,T$ from \eqref{eq:DB}. A short set at a constant input could be placed very far away to help a different center. We charge that possibility to its loss of \emph{both} nearby means at its own center.
+
+\begin{theorem}[Exact randomized width]\label{thm:exact-rand}
+Under \eqref{eq:atom-size}, the equation
+\begin{equation}\label{eq:root-both}
+ D(x_0)/2+B(x_0)=\beta
+\end{equation}
+has a unique root on $[0,1/2]$. This root belongs to $(0,1/6)$ and
+\[
+ \overline r_n^{\rm rand}=2h(cx_0).
+\]
+One attaining rule on every constant sample reports the line with probability $\delta$. Otherwise it reports an interval of length $2h(cx_0)$ whose center is uniformly distributed on a fixed interval about the observed value.
+\end{theorem}
+
+To specify the uniform distribution, write
+\[
+ a(x)=S(cx),\qquad j(x)=a(x)-D(x),\qquad
+ y=x/(1-x),\qquad x=y/(1+y).
+\]
+For marked and pure replacement experiments $j$ is the probability of being able to reach both constant outputs in the two-point example. For independent mixtures $j=0$. Always $0\le j\le B$.
+
+\begin{lemma}[A supporting line]\label{lem:support}
+Let $x_e$ solve $a(x_e)=\beta/2$ and put $y_e=x_e/(1-x_e)$. Then $x_e<1/6$. On $[0,y_e]$ define
+\[
+ G(y)=\frac{\beta-B(x)}{D(x)},\qquad H(y)=\frac{\beta}{a(x)},\qquad
+ \tau(y)=h(cx).
+\]
+There is a unique $y_0$ in this interval with $G(y_0)=1/2$. Put $t_0=\tau(y_0)$ and $L=G'(y_0)/\tau'(y_0)$. Then
+\begin{equation}\label{eq:support}
+ Lt_0>1/2,\qquad G(y)\ge1/2+L(\tau(y)-t_0)
+       \quad(0\le y\le y_e).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The size assumption gives $\beta\ge\exp(-n/10)$ and $\beta\le1/7$. Applying Markov's inequality to $8^{-X_z}$ yields
+\[
+ a(1/6)\le [8^{1/64}(1-7c/48)]^n<\exp(-0.12n)<\beta/2 .
+\]
+This binomial bound also holds when $k=0$ in the mixture experiment.
+
+\topic{Small corrections and their derivatives}
+Set $b_n=\exp(-n)$. On $x\le1/4$ the absolute $y$ derivatives of orders $0,1,2$ of $B,j$ are bounded by $b_n,2nb_n,8n^2b_n$, respectively. Indeed, fixing the outcomes of up to two trials leaves the necessary event of at most $k$ unmarked observations equal to $z$ among the remaining trials. Its probability is at most
+\[
+ 16^{n/64}\left(1-\frac{15}{16}\frac{63}{64}\frac34\right)^{n-2}\le b_n
+\]
+by the same argument. The mixture probability $(cx)^n$ has the even smaller bound $(1/4)^{n-2}$ after fixing trials. Differentiating the product of categorical probabilities once replaces one factor by a signed vector with sum of absolute values at most 2. Twice differentiating either replaces two factors or inserts a second derivative with sum of absolute values at most 4. Summing over choices proves the estimates. For $a,D$ the corresponding bounds are $1,2n,8n^2$, by dropping the event restriction.
+
+Throughout $[0,y_e]$ we have $a\ge\beta/2$, $D\ge\beta/3$. The identity $G-H=(Hj-B)/D$ implies, for $l=0,1,2$,
+\begin{equation}\label{eq:tiny}
+ \abs{(G-H)^{(l)}}\le 3000n^2 b_n/\beta^3 < \beta/(100n).
+\end{equation}
+Indeed the bounds for $H,H',H''$ are $2,8n/\beta,96n^2/\beta^2$, and those for $1/D$ and its first two derivatives are $3/\beta,18n/\beta^2,288n^2/\beta^3$. Apply the product rule and use $300000 n^3\exp(-0.6n)<1$. At zero $G<1/2$ and at $y_e$ it exceeds $1/2$, so a root $y_0$ exists. There
+\[
+ 2\beta-2b_n\le a(x_0)=2\beta-2B(x_0)+j(x_0)\le2\beta,
+ \qquad x_0=y_0/(1+y_0).
+\]
+
+\topic{Curvature at the crossing}
+In the variable $d=cx$, the ratio of the second to first derivative of $1/S(d)$ exceeds $3.29$ for $0<d\le c/4$ by the proof of Lemma~\ref{lem:atom-curvature}. Consequently
+\[
+ \frac{H''(y)}{H'(y)}
+ >\frac{c}{(1+y)^2}\left(3.29-\frac{2}{c-d}\right)>\frac14
+ \qquad(0<y\le y_e).
+\]
+Log-concavity of $S$ and $S(0)=1$ give
+\[
+ yH'(y)\ge H(y)(1-x)\log(1/a(x)).
+\]
+At $y_0$ this is at least $(1/2)(5/6)\log(7/2)>0.52$. Hence $y_0G'(y_0)>1/2$ by \eqref{eq:tiny}.
+
+Put $r=\beta/(4n)$. For $\abs{y-y_0}\le r$ in the domain, $a(x)\le5\beta/2$ since $\abs{da/dy}\le2n$. The preceding log-concavity estimate gives $H'(y)>1/2$ there, using $y\le1/3$. Thus $H''>1/8$ on this neighborhood and $H''\ge0$ elsewhere. Taylor's integral remainder yields
+\begin{align*}
+ &H(y)-H(y_0)-H'(y_0)(y-y_0)\\
+ &\quad=(y-y_0)^2\int_0^1(1-u)H''(y_0+u(y-y_0))\,du
+ \ \ge\ \frac{r}{16}(y-y_0)^2 .
+\end{align*}
+For the last bound use just $0\le u\le r$, since the segment has length less than one. By \eqref{eq:tiny} the correction to the remainder is bounded in absolute value by $\beta(y-y_0)^2/(200n)$. Thus $G$ lies above its tangent at every crossing on the full interval. The positive slope rules out a second crossing. Finally $\tau$ is concave by Lemma~\ref{lem:atom-curvature}, so $\tau(y)\le t_0+\tau'(y_0)(y-y_0)$ and $t_0\ge y_0\tau'(y_0)>0$. These facts give \eqref{eq:support}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact-rand}]
+The crossing is a root of \eqref{eq:root-both}. Since $T(x_e)\le\beta/2+b_n<\beta$ and $T$ decreases, there are no other roots on $[x_e,1/2]$.
+
+\topic{Lower bound}
+Suppose one honest procedure has $w_C(z)\le w<2t_0$ for all $z$. Choose $x<x_0$ sufficiently close to $x_0$ that $t=h(cx)>w/2$ and $D(x)>2B(x)$. The latter holds at $x_0$ by the rare-event bound. At input $z^n$ let $m_z$ be the seed probability that the set has diameter at most $w$ and misses both $z+t$ and $z-t$. Write $m_*=\sup_z m_z$. The two miss probabilities at $z^n$ sum to at least $1-\delta+m_z$.
+
+Use the alternatives \eqref{eq:atom-pair} and the attacks in Lemma~\ref{lem:constant-prob}. At the remote input $v^n$, $v=z\pm t/x$, the distance from the corresponding mean $z\pm t$ to the nearer of $v\pm t$ is $t(1/x-2)>w$. If the short set at $v^n$ covers that mean, it must miss both $v\pm t$. The probability of missing the mean at this input is therefore at least $1-\delta-m_*$. Adding the two coverage constraints gives
+\[
+ 2\delta\ge D(x)(1-\delta+m_z)+2B(x)(1-\delta-m_*).
+\]
+Take the supremum over $z$. Because $D(x)>2B(x)$, we obtain $\beta\ge D(x)/2+B(x)$. This contradicts $x<x_0$ and the unique crossing. No translation invariance is assumed.
+
+\topic{Upper bound}
+On nonconstant inputs return $\RR$. On $z^n$, return $\RR$ with probability $\delta$. Otherwise sample $U$ uniformly on $[-1/(2L),1/(2L)]$ and return
+\[
+ [z+U-t_0,\ z+U+t_0].
+\]
+This interval contains $z$ and the conditional miss probability at distance $t$ on either side is
+\[
+ m(t)=\min\{1,\max\{0,1/2+L(t-t_0)\}\}.
+\]
+It suffices to show that the risk in this branch is at most $\beta$. If no majority atom exists, or its complementary mass $x$ is at least $x_e$, use Lemma~\ref{lem:constant-prob} and $T(x_e)<\beta$.
+
+Otherwise the majority atom $z$ satisfies $\abs{\mu_P-z}\le h(cx)$. By \eqref{eq:support} and $G>0$ we have $u=m(\abs{\mu_P-z})\le G(y)$. Hence $uD+B\le\beta$, as required in \eqref{eq:constant-cost}. For mixtures one also needs
+\[
+ u[c(1-x)]^n+(e+cx)^n\le\beta .
+\]
+Indeed $[c(1-x)/(1-cx)]^n\le1-e$ and
+$(e+cx)^n-(cx)^n\le ne(0.27)^{n-1}\le e(\beta-B)$,
+using $x\le1/4$, $B\le b_n$ and $n\ge100$. This controls the extra term also for $e=0$ and finishes the proof.
+\end{proof}

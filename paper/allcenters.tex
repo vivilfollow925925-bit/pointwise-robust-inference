@@ -1,0 +1,177 @@
+\section{Exact width at all centers}\label{sec:allcenters}
+
+Theorem~\ref{thm:atom} evaluates an infimum separately at each center. We now
+require a single procedure to control width at every constant input. Define
+\[
+ \overline r_n^a=\inf_{C\in\mathcal H_n^a}\sup_{z\in\RR}w_C(z),
+ \qquad a\in\{\mathrm{det},\mathrm{rand}\}.
+\]
+The order of operations has a strict finite-sample cost. Two clean laws that can
+each generate the same constant input also assign positive probability to other
+constant inputs. Short intervals at those other inputs consume some of the
+coverage budget.
+
+
+We retain the single label with $s>0$ and the sample size condition
+\eqref{eq:atom-size}. To quantify the cost of using one procedure at
+all centers, we study the possible constant samples jointly. An
+adversary facing a clean law on two points may be able to produce either
+constant sample. We count such an outcome only once, giving priority to
+the point farther from the clean mean.
+
+For a fixed $z$ write $x=1-P\{z\}$. Let $E$ be the event that the
+observations received by the statistician are all equal, and $E_z$ the
+event that they are all equal to $z$. In the marked experiment let
+$X_z$ count unmarked clean observations different from $z$ and $Y_z$
+count unmarked clean observations equal to $z$. Thus
+\[
+ (X_z,Y_z,n-X_z-Y_z)
+ \sim\operatorname{Multinomial}\big(n,\,cx,c(1-x),e\big).
+\]
+For pure replacement take all observations to be unmarked. On
+$0\le x\le1/2$ define
+\begin{equation}\label{eq:DB}
+ (D(x),B(x))=
+ \begin{cases}
+ \big(\PP\{X_z\le k,\ Y_z>k\},\ \PP\{Y_z\le k\}\big)
+      &\text{with marks or pure replacement},\\[3pt]
+ \big((1-cx)^n,\ (cx)^n\big)
+      &\text{in an independent mixture}.
+ \end{cases}
+\end{equation}
+Here $B(x)$ is a probability, distinct from the width $B_a(\gamma)$ in
+\eqref{eq:atom-levels}. Put $T(x)=D(x)+B(x)$.
+
+\begin{lemma}[Probabilities of constant samples]\label{lem:constant-prob}
+The function $T$ is continuous and strictly decreasing on $[0,1/2]$,
+with $T(0)=1$ and $T(1/4)<\delta$. If $P$ has no atom of mass greater
+than $1/2$, then $\PP(E)\le T(1/2)$ for every admissible contamination.
+
+If $P\{z\}=1-x\ge1/2$, then for $0\le u\le1$,
+\begin{equation}\label{eq:constant-cost}
+ u\PP(E_z)+\PP(E\setminus E_z)
+ \le
+ \begin{cases}
+ uD(x)+B(x)&\text{marks or pure edits},\\[2pt]
+ \max\{uD(x)+B(x),\,u[c(1-x)]^n+(e+cx)^n\}
+    &\text{mixture}.
+ \end{cases}
+\end{equation}
+In particular $\PP(E)\le T(x)$. For a clean law
+$(1-x)\delta_z+x\delta_y$ with $y\ne z$, one can attain
+$\PP(E_z)=D(x)$ and $\PP(E_y)=B(x)$ simultaneously.
+\end{lemma}
+
+\begin{proof}
+\topic{Marks and pure replacement}
+The sum $T(x)$ is the probability of $\min(X_z,Y_z)\le k$.
+Conditional on $M=X_z+Y_z=m$, the count $X_z$ is binomial with
+parameters $m,x$. For $m\le2k$ the conditional probability is 1.
+For $m>2k$ it equals $f_m(x)+f_m(1-x)$, where
+\[
+ f_m(v)=\PP\{\operatorname{Bin}(m,v)\ge m-k\},\qquad
+ f_m'(v)=m\binom{m-1}{k}v^{m-k-1}(1-v)^k .
+\]
+For $0<v<1/2$, $f_m'(v)\le f_m'(1-v)$, strictly if $m>2k+1$.
+Since $\PP(M=n)=c^n>0$ and $n>2k+1$, averaging proves strict
+decrease. Continuity and the value at zero follow from the finite
+binomial sums.
+
+Suppose now that $P$ has no majority atom. Conditional on $M=m$,
+the unmarked values are independent with common law $P$.
+For $m\le2k+1$ the conditional bound at $x=1/2$ is 1.
+When $m>2k+1$, obtaining a constant sample requires at least $m-k$
+unmarked observations equal to a common value. As $m-k\ge2$, such
+a value is almost surely an atom of $P$. Indeed two independent draws
+agree outside the atoms with probability zero. Write $p_i$ for the
+atom masses. The displayed derivative shows that $f_m$ is convex
+on $[0,1/2]$, since the sign of its second derivative in the
+interior is that of $m-k-1-(m-1)v$. By $f_m(0)=0$,
+\[
+ \PP(E\mid M=m)\le\sum_i f_m(p_i)
+ \le 2f_m(1/2)\sum_i p_i\le2f_m(1/2).
+\]
+Averaging gives the claimed bound.
+
+For a specified atom $z$, on $\{Y_z>k\}$ any constant sample must
+equal $z^n$ and requires $X_z\le k$. On $\{Y_z\le k\}$ the cost in
+\eqref{eq:constant-cost} is at most 1. This proves the first case.
+For the two-point law fill the sample with $y$ when $Y_z\le k$.
+Otherwise fill it with $z$ when $X_z\le k$, and leave it unchanged
+in the remaining case. This realizes the two probabilities exactly.
+
+\topic{Independent mixtures}
+Here $T(x)=(1-cx)^n+(cx)^n$ is strictly decreasing on $[0,1/2]$
+by differentiation. It is continuous with $T(0)=1$. If the observed
+law has atom masses $q_i$, then $\PP(E)=\sum_i q_i^n$ since $n\ge2$.
+When $P$ has no majority atom, each $q_i$ is at most
+$M_*=1-c/2$. If all $q_i\le1/2$, the sum is at most $2^{1-n}$.
+Otherwise, with largest atom $q>1/2$, the sum is at most
+$q^n+(1-q)^n$. Both bounds are at most
+$M_*^n+(1-M_*)^n=T(1/2)$ by monotonicity on $[1/2,1]$.
+
+If $P\{z\}=1-x$, the observed mass $q$ at $z$ lies in
+$[c(1-x),1-cx]$. The left side of \eqref{eq:constant-cost} is at
+most $u q^n+(1-q)^n$, a convex function of $q$. Its endpoint values
+give the stated maximum. At $u=1$ the first endpoint expression in
+the maximum dominates, since $1-cx$ is at least both $c(1-x)$ and
+$e+cx$ for $x\le1/2$. For a two-point clean law the contaminating
+law $\delta_z$ attains the probabilities $D(x),B(x)$.
+
+\topic{The probability at one quarter}
+In both experiments $D(1/4)\le S(c/4)$ and $B(1/4)\le S(3c/4)$.
+For the mixture bound use $c/4\le1-3c/4$ and $k=0$.
+Since $c/4-k/n\ge59/256$ and $3c/4-k/n\ge185/256$, Hoeffding's
+inequality gives
+\[
+ T(1/4)\le \exp(-0.106n)+\exp(-n)<\exp(-n/10)\le\delta.
+\]
+The strict inequality holds for $n\ge100$, and the last one uses
+\eqref{eq:atom-size}.
+\end{proof}
+
+\subsection{The deterministic width}
+
+\begin{theorem}[Exact deterministic width]\label{thm:exact-det}
+Let $x_{\rm det}\in(0,1/4)$ be the unique root of $T(x)=\delta$.
+Then
+\[
+ \overline r_n^{\rm det}=2h(cx_{\rm det}).
+\]
+One honest deterministic rule attains this width at every constant
+input.
+\end{theorem}
+
+\begin{proof}
+On a constant input $z^n$, report the interval centered at $z$
+of radius $h(cx_{\rm det})$. On every other input report $\RR$.
+If the clean law has no majority atom, the probability of any failure
+is at most $T(1/2)<\delta$ by Lemma~\ref{lem:constant-prob}.
+If $z$ is a majority atom with mass $1-x$ and $x\ge x_{\rm det}$,
+the same argument uses $T(x)\le\delta$. For $x<x_{\rm det}$, the
+moment bound in Lemma~\ref{lem:atom-event} gives
+$\abs{\mu_P-z}\le h(cx)<h(cx_{\rm det})$. Failure can occur only on
+$E\setminus E_z$. With marks or pure replacement its probability is
+at most $B(x)=S(c(1-x))\le B(x_{\rm det})\le\delta$. In an
+independent mixture it is at most
+\[
+ (e+cx)^n\le(1-cx_{\rm det})^n\le\delta,
+\]
+since $2x_{\rm det}<1$. This proves the upper bound.
+
+Conversely, suppose a deterministic honest procedure has diameter
+at most $w<2h(cx_{\rm det})$ at every constant input. Choose
+$0<x<x_{\rm det}$ with $t=h(cx)>w/2$. For any fixed $z$, the set
+at $z^n$ must omit at least one of $z\pm t$. Choose that sign in
+\eqref{eq:atom-pair} and denote the other support point by $y$.
+The set at $y^n$ must contain $y$ by honesty at the clean point
+mass there, using no changes or contaminating law $\delta_y$.
+Consequently it misses the chosen mean because
+\[
+ \abs{y-\mu_P}=t(1/x-1)>w.
+\]
+Lemma~\ref{lem:constant-prob} supplies a single admissible strategy
+for which the two disjoint inputs $z^n$ and $y^n$ have probabilities
+$D(x)$ and $B(x)$. The failure probability is therefore at least
+$T(x)>\delta$, a contradiction.
+\end{proof}

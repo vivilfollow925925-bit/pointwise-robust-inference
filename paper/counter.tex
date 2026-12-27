@@ -1,0 +1,86 @@
+\section{Examples and limits of the projection argument}\label{sec:counter}
+
+\topic{Which interval inequality is needed}
+The use of $I$ in \eqref{eq:interval-test} is essential. For example,
+take $c=1$, $b'=1/64$, $s=0$ and
+\[
+ P=\delta_0,\qquad Q'=(\delta_{-1}+62\delta_0+\delta_1)/64 .
+\]
+For every bounded closed interval $I$ one has
+$P(I^c)\le Q'(I^c)+b'$. Indeed, if $I$ does not contain zero it
+contains at most one of the two side atoms. Yet
+$D_1(P,Q')=2/64$. The only law with zero centered moment and mean
+zero is $P$, so $0$ is excluded from the projected set.
+The interval $\{0\}$ detects the failure in \eqref{eq:interval-test}.
+
+\topic{Two equally weighted atoms}
+Let $Q=(\delta_{-a}+\delta_a)/2$ for $a>0$. Use one label with
+$p=2$ and $s\ge a$. Write $r=b/c$, $\tau=1-r$.
+For the retained measure $H$ of mass $\tau$, neither atom can have
+mass exceeding $1/(2c)$. Hence the largest possible conditional
+mean of $H$ is
+\[
+ z_*=\frac{a(e+b)}{c-b},
+\]
+attained by filling the right atom to capacity. Indeed
+$1/(2c)\le\tau\le1/c$ in the parameter range here. The conditional
+second moment is always $a^2$. The largest possible absolute
+conditional mean is $z_*$ by symmetry, so both the center and the
+radius in \eqref{eq:window} are maximized on the right by taking
+$z=z_*$. Consequently
+\begin{equation}\label{eq:two-atoms}
+ W(Q)=2\left(z_*+\sqrt{r\big(s^2/\tau-a^2+z_*^2\big)}\right).
+\end{equation}
+For marks alone the width equals $2ae/(1-e)$.
+At the same $Q$, positive targeted budgets also introduce a term
+depending on the allowed scale $s$.
+
+\topic{Allowing the moment order to approach one}
+Consider the noncompact family of all labels
+$(1+1/j,1,0,0)$ for positive integers $j$. Take $Q=\delta_0$.
+Since $D_1(P,Q)=0$ forces $P=Q$, one has $W(Q)=0$.
+For $n\ge2$, choose
+\[
+ \xi=n^{-2},\qquad j=\lceil(\log n)^2\rceil,\qquad p=1+1/j,\qquad
+ m_n=\big[1-\xi+\xi^{1-p}(1-\xi)^p\big]^{-1/p}.
+\]
+The two clean laws
+\[
+ P_\pm=(1-\xi)\delta_0+\xi\delta_{\pm m_n/\xi}
+\]
+have means $\pm m_n$ and centered $p$-moments exactly one.
+As $\xi^{1-p}=\exp(2\log(n)/j)\to1$, one has $m_n\to1/2$.
+Under either law the entire sample is zero with probability
+$(1-\xi)^n$. Every procedure honest over this family therefore
+satisfies
+\[
+ \PP_{Q^n}\{\operatorname{diam}C\ge 2m_n\}
+ \ge 1-\frac{2\delta}{(1-\xi)^n}.
+\]
+Indeed each mean can be missed on the fixed zero input with seed
+probability at most $\delta/(1-\xi)^n$. The lower bound tends to
+$1-2\delta>\delta$, so $\liminf_n r_n(Q)\ge1$ even without any
+contamination. The fixed law $Q$ and the family stay unchanged.
+Only the witnesses for the finite-sample lower bound vary with $n$.
+
+\topic{Exact centered moments}
+At every fixed $n$ the class of honest procedures is unchanged
+if the clean centered moment is required to equal $s^p$ at each
+label. One inclusion follows by restriction. For the other, let
+$P$ have mean $\mu$ and centered moment strictly below the bound.
+Given $0<\eta<1$, choose $L>0$ so that
+\[
+ P_\eta=(1-\eta)P+\tfrac{\eta}{2}
+          (\delta_{\mu-L}+\delta_{\mu+L})
+\]
+has moment exactly $s^p$ about the same mean. This is possible
+since the moment is $(1-\eta)\EE_P\abs{X-\mu}^p+\eta L^p$.
+Couple the original and perturbed latent samples so that the
+probability of any difference is at most $n\eta$. Use the same
+marks, the same admissible attack rule with shared randomness and
+the same independent procedure seed. In the independent mixture
+experiment keep the contaminating law fixed. The failure
+probabilities differ by at most $n\eta$, so letting $\eta$ tend
+to zero gives the other inclusion. For $s=0$ the two requirements
+already coincide. Thus \eqref{eq:projection} still uses the moment
+\emph{upper bound} when the experiment specifies exact moments.

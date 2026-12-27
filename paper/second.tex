@@ -1,0 +1,173 @@
+\section{Width expansions for two replacement budgets}\label{sec:second}
+
+Fix $p,s,c,\delta$ with $s>0$ and choose $a\in\{\mathrm{det},\mathrm{rand}\}$. Put
+\[
+ u=u_a(\delta),\qquad d_n=S_{n,k}^{-1}(u).
+\]
+In this section $W_n$ may denote either $r_n^a(\delta_z)$ at an arbitrary center
+or $\overline r_n^a$. By Theorems~\ref{thm:atom} and~\ref{thm:universal}, for any
+fixed $M>0$,
+\begin{equation}\label{eq:second-common}
+ W_n=2h(d_n)+o(n^{-M}).
+\end{equation}
+All budgets below must be admissible in the experiment under consideration.
+
+\subsection{A fixed positive replacement fraction}
+
+Let $k=\lfloor nb\rfloor$ with fixed $0<b\le1/64$. Write $\phi,\Phi$ for the
+standard normal density and distribution function. Define
+\[
+ v=\sqrt{b(1-b)},\qquad z_u=\Phi^{-1}(1-u),\qquad
+ \theta_n=nb-\lfloor nb\rfloor,
+\]
+and put
+\begin{equation}\label{eq:second-coefficient}
+ \xi_n=1-b-\theta_n+\frac{(1-2b)(z_u^2-1)}{3}.
+\end{equation}
+
+\begin{theorem}[A positive fraction]\label{thm:second}
+For the fixed positive fraction $b$,
+\begin{align}
+ d_n
+ &=b+\frac{vz_u}{\sqrt n}+\frac{\xi_n}{n}+O(n^{-3/2}),\label{eq:second-root}\\
+ W_n
+ &=2h(b)+\frac{2h'(b)vz_u}{\sqrt n}
+   +\frac{2h'(b)\xi_n+h''(b)v^2z_u^2}{n}
+   +O(n^{-3/2}).\label{eq:second-width}
+\end{align}
+\end{theorem}
+
+The leading width is the same in both procedure classes. The first correction is
+smaller under randomization because $u_{\rm rand}(\delta)>u_{\rm det}(\delta)$.
+Rounding the budget to an integer first affects the coefficient of $1/n$.
+
+\begin{proof}
+The density $f=-S_{n,k}'$ in \eqref{eq:atom-density} is the beta density with
+parameters $k+1,n-k$. To handle the rounding explicitly, write
+\[
+ G_n(x)=\frac{f(b+vx/\sqrt n)}{f(b)}
+\]
+on $0<b+vx/\sqrt n<1$ and set it equal to zero elsewhere. For $\abs x\le
+n^{1/12}$ and all sufficiently large $n$, the logarithm of this ratio is
+\[
+ (nb-\theta_n)\log\left(1+\frac{vx}{b\sqrt n}\right)
+ +\big(n(1-b)+\theta_n-1\big)
+   \log\left(1-\frac{vx}{(1-b)\sqrt n}\right).
+\]
+Taylor expansion gives, uniformly on this window,
+\begin{equation}\label{eq:second-log}
+ \log G_n(x)=-\frac{x^2}{2}+\frac{P_n(x)}{\sqrt n}
+              +O_b\left(\frac{x^2+x^4}{n}\right),
+ \qquad
+ P_n(x)=\frac{(b-\theta_n)x+(1-2b)x^3/3}{v}.
+\end{equation}
+In fact the terms with coefficients $nb$ and $n(1-b)$ have cancelling linear
+terms and a fourth order remainder bounded by a constant times $x^4/n$. The
+bounded coefficients $-\theta_n$ and $\theta_n-1$ contribute the displayed linear
+term and a remainder of order $x^2/n$.
+
+Both corrections to $-x^2/2$ in \eqref{eq:second-log} tend uniformly to zero on
+the window. Exponentiating there yields
+\[
+ \left|G_n(x)-e^{-x^2/2}\left(1+\frac{P_n(x)}{\sqrt n}\right)\right|
+ \le \frac{A_b}{n}(x^2+x^4+x^6)e^{-x^2/2}
+\]
+for a finite constant $A_b$. For the tails, the curvature bound on $\log f$ in
+Lemma~\ref{lem:atom-curvature} gives
+\[
+ \log G_n(x)\le
+ \frac{(b-\theta_n)x}{v\sqrt n}
+ -\frac{(n-1)v^2x^2}{2n}
+\]
+on its positive support. Thus $G_n(x)\le A'_b\exp(-c_b x^2)$ for constants
+$A'_b<\infty$ and $c_b>0$. Outside the window, the integral of this bound and
+that of the absolute value of the Gaussian approximation with its polynomial
+correction are smaller than every inverse power of $n$.
+
+Since $P_n$ is odd, $\int_{\RR}G_n(x)\,dx=\sqrt{2\pi}+O_b(n^{-1})$. Dividing the
+integral from $x$ to infinity by this normalizing constant and using
+\[
+ \int_x^\infty y\phi(y)\,dy=\phi(x),\qquad
+ \int_x^\infty y^3\phi(y)\,dy=(x^2+2)\phi(x)
+\]
+now yields, uniformly on compact $x$-intervals,
+\begin{equation}\label{eq:second-cdf}
+ S_{n,k}(b+vx/\sqrt n)
+ =\Phi(-x)+\frac{\phi(x)}{v\sqrt n}
+ \left[b-\theta_n+\frac{(1-2b)(x^2+2)}3\right]+O_b(n^{-1}).
+\end{equation}
+At $x=z_u$ the bracket is $\xi_n$. Substitution of $x=z_u+\xi_n/(v\sqrt n)$ gives
+$u+O_{b,u}(n^{-1})$. The actual standardized root tends to $z_u$ by monotonicity
+and \eqref{eq:second-cdf}. On a fixed neighborhood of $z_u$ the negative
+derivative in $x$ converges uniformly to $\phi(x)$, by the density expansion and
+its normalization. The mean value theorem bounds the discrepancy in $x$ by
+$O_{b,u}(n^{-1})$. Returning to $d$ gives \eqref{eq:second-root}. Since
+$b\in(0,c)$, Taylor expansion of $h$ at $b$ and \eqref{eq:second-common} give
+\eqref{eq:second-width}.
+\end{proof}
+
+\subsection{A fixed number of replacements}
+
+Fix an integer $k\ge0$, allowing the budget fraction to depend on $n$. Let
+$\lambda=\lambda_k(u)$ be the unique positive solution of
+\[
+ \PP\{\operatorname{Pois}(\lambda)\le k\}=u.
+\]
+In particular $\lambda_0(u)=\log(1/u)$. The case $k=0$ includes independent
+mixture contamination.
+
+\begin{prop}[A fixed count]\label{prop:poisson}
+For fixed $k$,
+\begin{equation}\label{eq:poisson-root}
+ d_n=\frac{\lambda}{n}+\frac{\lambda(k-\lambda)}{2n^2}+O(n^{-3}).
+\end{equation}
+For each fixed $1<p\le2$, the width satisfies
+\begin{equation}\label{eq:poisson-width}
+ \frac{W_n}{2s(\lambda/(cn))^\alpha}
+ =
+ \begin{cases}
+  1-\dfrac1p\left(\dfrac{\lambda}{cn}\right)^{p-1}
+      +o(n^{1-p}),&1<p<2,\\[6pt]
+  1+\dfrac1n\left(\dfrac{k-\lambda}{4}+\dfrac{\lambda}{2c}\right)
+      +O(n^{-2}),&p=2 .
+ \end{cases}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Write $\pi_j(x)=e^{-x}x^j/j!$ and $A_k(x)=\sum_{j=0}^k\pi_j(x)$. For $0\le j\le
+k$, expand the finite product in the binomial coefficient and the logarithm of
+$(1-x/n)^{n-j}$. This gives
+\[
+ \binom nj (x/n)^j(1-x/n)^{n-j}
+ =\pi_j(x)\left[1+\frac{-j(j-1)/2+jx-x^2/2}{n}
+                      +O(n^{-2})\right],
+\]
+uniformly for $x$ in a fixed compact neighborhood of $\lambda$ inside
+$(0,\infty)$. Using $j\pi_j=x\pi_{j-1}$ and setting $\pi_j=0$ for negative
+indices, the sum of the first corrections is
+\[
+ \frac{x^2}{2}\big(\pi_{k-1}(x)-\pi_k(x)\big)
+ =\frac{x(k-x)}2\pi_k(x).
+\]
+Consequently
+\[
+ S_{n,k}(x/n)=A_k(x)+\frac{x(k-x)}{2n}\pi_k(x)+O(n^{-2}).
+\]
+Here $A_k'=-\pi_k<0$ for $x>0$, which also proves uniqueness of $\lambda$. By
+monotonicity the root $nd_n$ tends to $\lambda$. The expansion and the mean value
+theorem first give $nd_n-\lambda=O(n^{-1})$. Substitution and Taylor expansion at
+$\lambda$ then give \eqref{eq:poisson-root}.
+
+Put $x_n=d_n/c$. For $1<p<2$, the relative correction to $x_n^\alpha$ from
+\eqref{eq:poisson-root} is $O(n^{-1})$, as is the contribution of $(1-x_n)^{-1}$
+in \eqref{eq:atom-h}. Both are $o(n^{1-p})$. The last factor in \eqref{eq:atom-h}
+equals $1-x_n^{p-1}/p+o(x_n^{p-1})$. For $p=2$, instead use
+$h(d_n)=s\sqrt{x_n/(1-x_n)}$ and expand both factors to relative order $1/n$.
+Together with \eqref{eq:second-common} these calculations yield
+\eqref{eq:poisson-width}.
+\end{proof}
+
+For fixed $k$ the leading coefficient already depends on randomization. The two
+lines in \eqref{eq:poisson-width} describe fixed moment orders. The expansion for
+$1<p<2$ does not claim uniformity as $p$ approaches 2.
